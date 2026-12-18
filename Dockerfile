@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends wget unzip ca-certificates libfontconfig1 \
+ && apt-get install -y --no-install-recommends wget unzip ca-certificates libfontconfig1 python3 \
  && rm -rf /var/lib/apt/lists/*
 
 # Godot 4.7 headless (no display needed on a server)
@@ -13,7 +13,8 @@ RUN wget -q https://github.com/godotengine/godot/releases/download/4.7-stable/Go
 
 WORKDIR /app
 COPY . .
+RUN chmod +x /app/start.sh
 
-# Render sets PORT; the server listens on it
+# Render sets PORT; proxy.py listens on it
 ENV PORT=8080
-CMD ["godot", "--headless", "--path", "/app"]
+CMD ["/app/start.sh"]

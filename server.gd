@@ -3,13 +3,14 @@ extends Node
 # Relay server for Rostam: clients connect over WebSocket, send their state to the server,
 # and the server forwards it to every other client.
 
-const DEFAULT_PORT := 8080
+# Godot listens on an internal port; proxy.py (on $PORT) answers HTTP health checks and forwards WebSocket traffic here
+const DEFAULT_PORT := 9000
 
 var peer := WebSocketMultiplayerPeer.new()
 
 func _ready() -> void:
 	var port := DEFAULT_PORT
-	var env_port := OS.get_environment("PORT")
+	var env_port := OS.get_environment("GODOT_PORT")
 	if env_port != "":
 		port = int(env_port)
 	var err := peer.create_server(port)
